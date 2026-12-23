@@ -1,5 +1,7 @@
 # LSTM seq2seq vs. LLM on abstractive summarization
 
+[![tests](https://github.com/KhaledM0barak/lstm-vs-llm-summarization/actions/workflows/tests.yml/badge.svg)](https://github.com/KhaledM0barak/lstm-vs-llm-summarization/actions/workflows/tests.yml)
+
 Course project: a from-scratch LSTM encoder-decoder with attention, trained on
 CNN/DailyMail, compared against a locally-run open-weights LLM baseline
 (Llama 3.1 8B Instruct) on an identical test set.
