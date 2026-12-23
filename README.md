@@ -9,9 +9,21 @@ only.
 No prebuilt seq2seq pipeline (Fairseq, OpenNMT, HuggingFace `Seq2SeqTrainer`) is
 used anywhere in the model, training loop, or decoding.
 
-> **Running or recording the demo? Go straight to
-> [§4: The demo and the 8-minute video](#4-the-demo-and-the-8-minute-video).**
-> Four commands on any machine; no training, no dataset, no LLM download.
+## Results at a glance
+
+Scored on the same 500 CNN/DailyMail test articles, ROUGE F1 with 95% bootstrap CIs:
+
+| System | ROUGE-1 | ROUGE-2 |
+|---|---|---|
+| Llama 3.1 8B, style-matched zero-shot | **41.35** [40.44, 42.20] | 18.07 |
+| Lead-3 baseline | 39.89 [38.87, 40.93] | 17.60 |
+| LSTM + attention, beam 4 (from scratch) | 35.00 [34.03, 36.04] | 13.75 |
+| LSTM, no attention (ablation) | 20.97 | 3.47 |
+
+Attention does most of the work: removing it costs 14 ROUGE-1. Lead-3 beats four
+of the five LLM settings. Full analysis: [`reports/report.md`](reports/report.md).
+Demo instructions: [§4](#4-the-demo-and-the-8-minute-video); course materials
+(team roles, video script) are in [`docs/course/`](docs/course/).
 
 ---
 
@@ -158,14 +170,14 @@ bash scripts/walkthrough.sh            # record this: 7:05-7:10
    URL into Appendix D of the report.
 
 The video needs no voice-over, every explanation is on screen. If you want one
-anyway, [`NARRATION.md`](NARRATION.md) is a full spoken script with cue times
+anyway, [`NARRATION.md`](docs/course/NARRATION.md) is a full spoken script with cue times
 measured from a real run, each block written to fit its window at speaking pace.
 Record the screen first, then read the narration over playback; nothing has to
 be memorised.
 
 To drive the demo yourself rather than let the script run, use
 `--step` (same content, advances on Enter) or see
-[`MANUAL_DEMO.md`](MANUAL_DEMO.md) for every command typed out with the output
+[`MANUAL_DEMO.md`](docs/course/MANUAL_DEMO.md) for every command typed out with the output
 to expect from each.
 
 | Flag | Use |
@@ -179,7 +191,7 @@ to expect from each.
 ### 4.3 What the video covers
 
 Thirteen segments, timed. Full detail and the reasoning behind each is in
-[`DEMO_SCRIPT.md`](DEMO_SCRIPT.md); [`DEMO.md`](DEMO.md) has the pre-recording
+[`DEMO_SCRIPT.md`](docs/course/DEMO_SCRIPT.md); [`DEMO.md`](docs/course/DEMO.md) has the pre-recording
 verification checklist.
 
 | Mark | # | Segment |
@@ -439,7 +451,7 @@ scripts/
   finish.sh             Score everything and regenerate results/ and reports/
   collect_results.py    Assemble tables from run artifacts; never invents a number
   build_pdf.py          Render the report to PDF, flagging unfilled placeholders
-  walkthrough.sh        Self-narrating 8-minute demo (see DEMO_SCRIPT.md)
+  walkthrough.sh        Self-narrating 8-minute demo (see docs/course/DEMO_SCRIPT.md)
   fetch_demo_bundle.sh  Download checkpoints + test data needed to run the demo
   build_llm_cache.py    Record LLM responses so the demo runs without the model
 tests/                  172 tests, run with `pytest -q`
@@ -448,8 +460,8 @@ results/                Generated tables and analyses
 runs/                   Checkpoints, training logs, predictions (checkpoints gitignored)
 ```
 
-Demo and recording: [`DEMO.md`](DEMO.md) (verification checklist + how to record),
-[`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) (segment-by-segment timeline of the video).
+Demo and recording: [`DEMO.md`](docs/course/DEMO.md) (verification checklist + how to record),
+[`DEMO_SCRIPT.md`](docs/course/DEMO_SCRIPT.md) (segment-by-segment timeline of the video).
 
 ## 8. Reproducibility
 

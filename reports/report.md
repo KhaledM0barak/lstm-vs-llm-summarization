@@ -447,7 +447,7 @@ Group **CP-468-D, AI, 17**.
 | Khaled Mobarak | **Evaluation, analysis & report** | ROUGE harness with bootstrap CIs; Lead-3 validation against the literature; length and abstractiveness bucketing; repetition/OOV/unsupported-content diagnostics; qualitative selection and error categorization; this report. Files: `src/evaluate.py`, `src/qualitative.py`, `scripts/collect_results.py`, `reports/*`. |
 
 Per-member ownership detail, meaning the files each member owns and the results
-they are accountable for, is in `TEAM.md` in the repository.
+they are accountable for, is in `docs/course/TEAM.md` in the repository.
 
 Every member should additionally be able to explain the whole pipeline end to
 end; the demo (Appendix D) exercises all five workstreams in one run.
@@ -467,7 +467,7 @@ the repository by anyone.
 **Responsibility.** All AI-assisted code was reviewed and tested by the authors,
 who ran the full pipeline end to end and are responsible for its correctness.
 Each author owns a specific component and can account for its design decisions
-(see Appendix B and `TEAM.md`).
+(see Appendix B and `docs/course/TEAM.md`).
 
 **LLM as object of study.** Separately from the above, an LLM is the *subject* of
 the experiment: Llama 3.1 8B Instruct is the baseline system in §2.2. That use is
@@ -480,7 +480,7 @@ with the exact prompts in Appendix A.
 - Demo video (7:40): [OneDrive](https://lauriercloud-my.sharepoint.com/:v:/g/personal/moba8562_mylaurier_ca/IQBCokmY1Lm0T5zyu7zzDaSoAT3TqvkMZIwgUYdOIouw7ew?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=uQxPP3)
   (Wilfrid Laurier sign-in required. Runtime 7:40; produced in a single take by
   `scripts/walkthrough.sh`, which is committed, so the video can be regenerated.)
-- Testing and recording runbook: `DEMO.md`
+- Testing and recording runbook: `docs/course/DEMO.md`
 
 ## Appendix E: Implementation notes
 
